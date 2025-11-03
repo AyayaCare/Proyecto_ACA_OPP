@@ -1,0 +1,281 @@
+﻿Base de datos: librería
+
+#tabla 1:
+
+CREATE TABLE libreria.producto (
+id int NOT NULL AUTO_INCREMENT,
+tipo varchar (100) NOT NULL UNIQUE,
+nombre varchar (500) NOT NULL,
+descripcion TEXT,
+precio DECIMAL (10, 2) NOT NULL DEFAULT 0,
+categoria varchar (200),
+fecha_creacion DATETIME DEFAULT CURRENT_TIMESTAMP(),
+modificado_por int,	
+fecha_actualizacion DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+PRIMARY KEY(id),
+FOREIGN KEY (modificado_por) REFERENCES libreria.users(id)
+);
+
+#tabla 2:
+
+CREATE TABLE libreria.users (
+id int NOT NULL AUTO_INCREMENT,
+nombre varchar (500) NOT NULL,
+email varchar (200) NOT NULL NOT NULL,
+password varchar(300) NOT NULL,
+modificado_por int,	
+fecha_creacion DATETIME DEFAULT CURRENT_TIMESTAMP(),
+fecha_actualizacion DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+PRIMARY KEY(id),
+FOREIGN KEY (modificado_por) REFERENCES libreria.users(id)
+);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+GERLEY ALEXANDER GAMEZ BALLESTEROS
+CARLOS ADRIAN CIRO CORDERO
+LISBETH JOHANA LOPEZ SIERRA
+
+
+PROYECTO
+
+
+INSTITUCION EDUCATIVA LICEO DEL LLANO
+ARAUQUITA-ARAUCA
+
+
+
+2025
+
+
+
+
+
+
+
+
+
+
+
+GERLEY ALEXANDER GAMEZ BALLESTEROS
+CARLOS ADRIAN CIRO CORDERO
+LISBETH JOHANA LOPEZ SIERRA
+
+
+MARCOS PATIÑO
+
+
+
+INSTITUCION EDUCATIVA LICEO DEL LLANO
+
+ARAUQUITA
+
+
+Tabla de contenido
+Tabla de contenido	4
+INTRODUCCION	5
+CREAR UN PRODUCTO INNOVADOR:	5
+PROMOVER EL CONSUMO DE PRODUCTOS LOCALES:	5
+SATISFACER LA DEMANDA DEL MERCADO:	5
+OBJETIVOS:	5
+ANTECEDENTES	6
+1 TITULO DEL PROYECTO: ANDAKE (2023)	6
+2 TITULO DEL PROYECTO: LA REINA DEL SABAJON EN SAN JOSE DE PARE (no tiene una	6
+3 TÍTULO DEL PROYECTO: LA REINA DEL ARAZÁ (2006)	7
+4 TÍTULO DEL PROYECTO: SABAJON DON JUAQUIN (2006)	7
+5 TITULO DEL PROYECTO: ARAZA	8
+PLANTEAMIENTO DEL PROBLEMA	8
+MARCO TEORICO:	9
+MARCO LEGAL:	9
+MARCO LEGAL GENERAL	10
+Marco Legal:	10
+MARCO CONCEPTUAL:	12
+¿Qué es el sabajón de arazá?	12
+¿Qué es el arazá?	12
+INGREDIENTES:	12
+OBJETIVO GENERAL:	13
+1. Investigación y Desarrollo:	13
+2. Producción y Calidad:	13
+3. Comercialización y Marketing:	13
+4. Factibilidad Económica:	13
+
+
+
+INTRODUCCION 
+Realizaremos un proyecto a base de arazá con la finalidad de vender y sacar ganancias de la venta esto se llevará se llevará a cabo a finales de octubre con el propósito de aprobar expolillanos.
+El sabajón de arazá es una bebida que se elaborara a partir de la combinación de leche, yemas de huevo, azúcar y fécula de maíz.
+ La iniciativa de elaborar un sabajón de arazá surge de la necesidad de diversificar la oferta de productos locales y de aprovechar el potencial del arazá.
+ CREAR UN PRODUCTO INNOVADOR:
+El sabajón de arazá representa una opción novedosa y atractiva en el mercado de bebidas, diferenciándose de las opciones tradicionales.
+PROMOVER EL CONSUMO DE PRODUCTOS LOCALES:
+Se pretende impulsar el uso del arazá, un cultivo local, en la elaboración de productos de valor agregado, generando así un impacto positivo en la economía de la región.
+Ofrecer una opción de alta calidad:
+El proyecto se enfoca en la elaboración de un sabajón de alta calidad, utilizando ingredientes frescos y procesos de producción cuidadosos para garantizar un producto final excelente.
+SATISFACER LA DEMANDA DEL MERCADO:
+El creciente interés por bebidas artesanales y sabores auténticos crea una oportunidad para este proyecto, que busca conquistar a consumidores que buscan experiencias gastronómicas únicas.
+OBJETIVOS:
+Elaborar un sabajón de arazá con características organolépticas (sabor, aroma, textura) atractivas para el consumidor.
+Evaluar la factibilidad técnica, económica y financiera del proyecto.
+Desarrollar un plan de marketing y comercialización para dar a conocer y distribuir el producto.
+Contribuir al desarrollo económico y social de la comunidad de Araure a través de la generación de empleo y valor agregado al producto local. 
+
+
+ANTECEDENTES
+
+1 TITULO DEL PROYECTO: ANDAKE (2023)
+ AUTOR: Kelly Danitza Usuriaga Zapata, Daniela Marcela Pedraza Zapata, Angie Tatiana Camacho Esteban.
+RESUMEN:
+               se pretendía crear una empresa productora y comercializadora de una bebida alcohólica centrada en el sabajon, un producto innovador que no deja de ser una bebida refinada, distinguida y sobre saliente en el mercado, que aportara a la reactivación social y económica de nuestro “ARAUQUITA” incentivando a los campesinos a crear ciclos de mercado a raíz  de esta su propio beneficio; estudiando las alternativas que permitan alcanzar este fin y aprovechando las características de los consumidores para así satisfacer el gusto del “CONSUMIDOR”-“CLIENTE”-“COMPRADOR” ofreciéndole un aperitivo con un sabor autóctono  de la región como lo es el sabajon de arazá, brindándole esta manera un producto de calidad artesanal, que proporciona nutrientes, vitaminas y carbohidratos que benefician al cuerpo humano. 
+“SE DESEA QUE VALLA MAS ALLA DEL MERCADO ARAUCANO”
+
+2 TITULO DEL PROYECTO: LA REINA DEL SABAJON EN SAN JOSE DE PARE (no tiene una fecha de creación específica como un evento único. En cambio, es una tradición culinaria que se ha desarrollado y perfeccionado a lo largo del tiempo en este municipio de Boyacá, Colombia.)
+ AUTOR: YOLANDA SIERRA 
+RESUMEN 
+
+
+En otro lugar de Boyacá encontramos con Yolanda sierra es conocida como la reina del sabajon de pare (BOYACA) la diversidad de Colombia no solo se hace 
+
+
+              evidente en su geografía y manifestaciones folclóricas, sino también en la forma en como se endulzan las comidas ha hecho que el país tenga un sello distintivo en su gastronomía los colombianos tienen un amor especial por el dulce. Un sin numero de manjares artesanales hacen que muchas personas recorran el país en busca de sus sabores una bebida artesanal a base de panela leche y licor que durante décadas ha cautivado el paladar de la población
+
+3 TÍTULO DEL PROYECTO: LA REINA DEL ARAZÁ (2006)
+AUTOR: Marcela Carrillo, Soledad María Hernández, Jaime Alberto Barrera 
+RESUMEN
+             Un primer trabajo corresponde al instituto amazónico de investigaciones científicas SINCHI en 2006 dichos personajes nombrados anteriormente presentaron una investigación profunda acerca del arazá presentando sus orígenes situaciones variedades importancias económicas y demás cosas que nos ayudan a entender mejor a nuestra exótica fruta.
+
+4 TÍTULO DEL PROYECTO: SABAJON DON JUAQUIN (2006)
+AUTOR: EXPORTA BOYACA 
+RESUMEN 
+La empresa Sabajón Don Joaquín, originaria de Tibasosa, Boyacá, se dedica a la fabricación de sabajón, un licor tradicional colombiano. Buscan mantener la calidad y tradición en la elaboración de este producto, ofreciendo variedades con sabores como feijoa, café, melocotón, crema de whisky, y el tradicional. Específicamente, son conocidos por su sabajón de feijoa, un producto icónico del municipio. 
+              
+ Elaboración de Sabajón Don Joaquín el cual se fabrica siguiendo los más altos estándares de calidad, manteniendo la tradición durante años, escuchando siempre los requerimientos de sus clientes. Toda esta experiencia les da la posibilidad de desarrollar la mejor mezcla de sabores frutales, con el toque de      alcohol justo que da como resultado el mejor sabajón de los sabores de Feijoa, Café, Melocotón, Tradicional y Crema de Whisky.
+
+ 5 TITULO DEL PROYECTO: ARAZA
+AUTOR: Hernández, María Soledad; Barrera, Jaime Alberto; Carrillo, Marcela (2006)
+
+RESUMEN: Un primer trabajo corresponde a el Instituto Amazónico de Investigaciones Científicas SINCHI, a cargo de Hernández, María Soledad; Barrera, Jaime Alberto; Carrillo, Marcela (2006), quienes realizaron una investigación profunda acerca del Arazá, presentando sus orígenes, situaciones, variedades, importancias económicas y demás cosas que nos ayudan a entender mejor a nuestra exótica fruta.
+
+
+
+
+PLANTEAMIENTO DEL PROBLEMA
+
+En Colombia la fruta tropical arazá o guayabo amazónico es muy poco conocido por su baja competitividad frente a otras frutas ya establecidas en el marcado nacional a pesar de su potencial y sabor, el arazá es una fruta desconocida para muchos consumidores y a causa de esto en el país se presenta una grave perdida por parte de las granjas, ficas o por los mismos agricultores que no aprovechan su alto contenido nutricional; los principales productores de arazá en el país de Colombia son los departamentos de Caquetá, Amazonia y Putumayo, específicamente en el municipio de Puerto Asís, 
+
+
+La pérdida de arazá se produce por su baja competitividad en el mercado, por su desconocimiento y por la pérdida mayoritaria en las granjas, fincas y 
+MARCO TEORICO:
+EL ARAZA: Origen y propiedades 
+El arazá es una fruta tropical nativa de la amazonia, reconocida por su intenso aroma, sabor acido y alto contenido de vitamina c. Se cultiva principalmente en zonas húmedas y cálidas, tradicionalmente a sido consumida en jugos, mermeladas y postres. Entre sus beneficios destacan:
+• Refuerzo del sistema inmunológico
+• Prevención de enfermedades respiratorias 
+• Aporte de antioxidantes y fibra dietaría 
+
+Pese a su potencial, el arazá es un fruto subutilizado y, en muchas regiones del país, su aprovechamiento es mínimo debido a la falta de canales de distribución.
+  EL SABAJON: Definición y tradición 
+El sabajón es una bebida cremosa, dulce y alcohólica, tradicional en Colombia, elaborada a base de leche, yema de huevo, azúcar y tradicionalmente con ron. Su origen se remonta a adaptaciones locales de bebidas europeas como el “eggnog” inglés o el “rompope” mexicano, pero en Colombia adquirió identidad propia, consumiéndose principalmente en épocas festivas como navidad. La propuesta de incorporar el arazá al sabajón busca fusionar la tradición de esta bebida con la riqueza de este fruto amazónico, creando un producto diferenciado con identidad cultural y valor agregado. 
+El proyecto surge a partir de la identificación del bajo aprovechamiento del arazá en la industria alimentaria colombiana. 
+MARCO LEGAL:
+El marco legal para un proyecto de arazá en Colombia involucra leyes y regulaciones relacionadas con la producción, comercialización y conservación de este producto amazónico. se deben considerar aspectos como la propiedad de la tierra, permisos ambientales, normativas fitosanitarias, y regulaciones comerciales tanto a nivel nacional como local.  Es crucial entender las normativas sobre propiedad de la tierra, uso del suelo, sanidad vegetal, y comercialización de productos agrícolas, así como las implicaciones ambientales del cultivo del arazá.
+
+MARCO LEGAL GENERAL
+CONSTITUCION POLITICA DE COLOMBIA:
+La constitución política de Colombia establece los derechos sobre la propiedad privada y la protección del medio ambiente lo cual es relevante para la adquisición de tierras y la gestión sostenible del cultivo de arazá 
+Marco Legal:
+1. Propiedad de la Tierra y Uso del Suelo:
+• Ley 160 de 1994: Establece el régimen jurídico para el uso y la propiedad de la tierra rural, incluyendo la adjudicación de baldíos y la regulación de la propiedad privada.
+• Decreto 2363 de 2015: Reglamenta la Ley 160 de 1994, abordando temas como la reforma agraria y el acceso a la tierra.
+• Acuerdos municipales: Es fundamental consultar los planes de ordenamiento territorial (POT) y los acuerdos municipales de Arauquita para entender las restricciones y posibilidades de uso del suelo para la agricultura, incluyendo el cultivo de arazá.
+2. Sanidad vegetal y control de plagas:
+• Ley 101 de 1993: Establece el régimen de sanidad vegetal, incluyendo la prevención, control y erradicación de plagas y enfermedades que puedan afectar los cultivos.
+• Resolución 3440 de 2006 (ICA): Define las medidas para el control de plagas y enfermedades en cultivos de frutales, como el arazá.
+• Resolución 1002 de 2019 (ICA): Establece los requisitos para el registro de predios agrícolas y el manejo integrado de plagas y enfermedades.
+
+3. COMERCIALIZACIÓN Y EXPORTACIÓN:
+• Ley 101 de 1993: Regula la comercialización de productos agropecuarios, incluyendo el arazá.
+• Decreto 1071 de 2015: Establece el régimen para la comercialización de productos agropecuarios, incluyendo aspectos como la calidad, el etiquetado y la certificación.
+
+
+• Normas técnicas colombianas: Consultar las normas técnicas colombianas sobre frutas y hortalizas (NTC) para el arazá, si existen, para garantizar la calidad y la inocuidad del producto.
+
+4. PROTECCIÓN DEL MEDIO AMBIENTE:
+• Ley 99 de 1993: Establece el marco general para la protección del medio ambiente y los recursos naturales renovables.
+• Resolución 1907 de 2017 (Ministerio de Ambiente y Desarrollo Sostenible): Define las actividades que requieren licencia ambiental, incluyendo proyectos agrícolas que puedan afectar ecosistemas sensibles.
+• Normas técnicas ambientales: Investigar si existen normas técnicas ambientales específicas para el cultivo del arazá en la región de Arauca, considerando la importancia de proteger la biodiversidad y los recursos naturales.
+
+5. INCENTIVOS Y PROGRAMAS GUBERNAMENTALES:
+• Es importante investigar los incentivos y programas gubernamentales para la agricultura, la innovación, y el desarrollo rural en Arauca, que podrían apoyar el proyecto de arazá. 
+Recomendaciones:
+• Asesoría legal:Es fundamental buscar asesoría legal especializada en derecho agrario y ambiental para garantizar el cumplimiento de todas las normativas.
+• Registro:Registrar el predio y el cultivo ante las autoridades competentes (ICA y las alcaldías municipales).
+• Plan de manejo ambiental:Elaborar un plan de manejo ambiental para el proyecto, que incluya medidas para la protección del suelo, el agua y la biodiversidad.
+• Asociación con otras entidades:Buscar apoyo técnico y financiero de organizaciones como la Corporación Colombiana de Investigación Agropecuaria (AGROSAVIA) y otras entidades que puedan brindar asistencia en el cultivo y la comercialización del arazá
+
+MARCO CONCEPTUAL:
+¿Qué es el sabajón de arazá?
+Es una bebida dulce y cremosa, similar al eggnog anglosajón o al rompope mexicano, pero con una identidad propia que lo hace único 
+¿Qué es el arazá?
+Fruta amazónica, también conocida como guayaba amazónica, proviene de la región occidental de la amazonia, rico en antioxidantes y nutrientes, alto contenido de vitamina c y puede reducir los niveles de colesterol malo 
+Colombia, es considerada como uno de los países más ricos en diversidad biológica del planeta. Dentro de tal biodiversidad, se encuentran muchas especies de plantas que producen frutos y frutas de alto valor nutricional, que ofrecen atractivas oportunidades para su utilización comercial en los mercados nacional e internacional. Entre estas especies de plantas se encuentra el fruto del Arazá (Eugenia Stipitata), que crece naturalmente en la región amazónica de Colombia, Perú, Ecuador y Venezuela, pero que también ha logrado adaptarse y crecer en las regiones de piedemonte y los valles interandinos de clima templado, cálido y húmedo de nuestro país
+Este fruto se da de manera natural en todo el territorio Araucano gracias a sus suelos hidratados y húmedos como también pobres y ácidos; es por ello que vemos la necesidad de aprovecharlo a su máxima potencia, con una propuesta audaz que permita innovar en el mercado nacional y caracterizar en una fruta lo rico de nuestro departamento
+
+
+INGREDIENTES:
+• Arazá 
+• Panela 
+• Canela 
+• Leche en polvo 
+• Leche liquida 
+• Leche condensada 
+• Fécula de maíz 
+• Clavos 
+• Huevos 
+
+
+OBJETIVO GENERAL:
+
+APROVECHAMIENTO DE LA FRUTA ARAZÁ (EUGENIA STIPITATA) EN EL MERCADO LOCAL ARAUCANO, POR MEDIO DE UNA BEBIDA BIOSALUDABLE Y TRADICIONAL COMO LO ES EL SABAJON DE ARAZA
+Objetivos Específicos:
+1. Investigación y Desarrollo:
+• Caracterizar las propiedades nutricionales del arazá (Eugenia stipitata) estableciendo el proceso de elaboración del sabajon de arazá por medio de la investigación de técnicas de conservación y vida útil del sabajon de arazá
+2. Producción y Calidad:
+• Definir la cantidad de producción necesaria para satisfacer los gastos previstos por medio de la buena elección de productos a utilizarse y buena conservación del producto finalizado
+
+3. Comercialización y Marketing:
+• Identificar los canales de distribución más efectivos para llegar al mercado objetivo y desarrollar estrategias de marketing y publicidad para promocionar el sabajon de arazá en el departamento (Arauca)
+4. Factibilidad Económica:
+• Evaluar los costos de producción, y comercialización del sabajón de arazá mediante la rentabilidad del proyecto y la viabilidad financiera y elaborar un plan de negocios que incluya proyecciones financieras y estrategias de financiamiento Se quiere impulsar en el mercado regional nuestro producto Sabajón Artesanal a base del arazá, 
+
+
+queriendo que éste tome un mayor valor en el comercio araudándolo a conocer primeramente en nuestro municipio de Arauquita, posteriormente en el resto del departamento, hasta llegar a todo el territorio nacional
+
+
+ 2
+0
+
+2
+
+

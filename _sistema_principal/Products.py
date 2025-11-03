@@ -1,4 +1,58 @@
 from _database import UserRepository
-
+from _database import BuclesUtils 
 class Productos:
-    pass
+    def __init__(self):
+        self.ue = UserRepository()
+
+    def _preguntar_continuar(self, mensaje):
+        """Método privado para preguntar si continuar"""
+        while True:
+            print(f"\n{mensaje}")
+            opcion = input("1. Sí\n2. No\nOpción: ").strip()
+            
+            if opcion == "1":
+                return True
+            elif opcion == "2":
+                return False
+            else:
+                print("Opción inválida")
+
+    def agregar_producto(self):
+        control = True
+        while(control):
+            print("-----AGREGAR PRODUCTO-----")
+            print("Ingrese los datos del producto: ")
+            nombre = input("Nombre del producto: ")
+            descripcion = input("Descripcion del producto: ")
+            precio = input("Precio del producto")
+            categoria = input("Categoría del producto")
+            if self.repo.agregar_producto(nombre, descripcion, precio, categoria):
+                print("¡Hecho!")
+            else:
+                print("Error al agregar el producto. Compruebe la validez de los datos")
+
+            control = self._preguntar_continuar("¿Agregar otro producto?")
+
+
+    def eliminar_producto(self):
+        control = True
+        while(control):
+            print("-----ELIMINAR PRODUCTO-----")
+            producto_seleccion = input("Ingrese el ID del producto que desea eliminar: ")
+            if not producto_seleccion.isdigit():
+                print("El ID debe ser un número")
+                continue
+            print(f"El ID ingresado es {producto_seleccion}")
+            if self._preguntar_continuar("¿Seguro que desea eliminar?"):
+                if self.repo.eliminar_producto(producto_seleccion):
+                    print("¡Hecho!")
+                else:
+                    print("Error al eliminar")
+                   
+                control = self._preguntar_continuar("¿Desea eliminar otro producto?")
+            else:
+                print("Operación cancelada")
+                continue
+
+    def modificar_producto(self):
+        

@@ -29,6 +29,11 @@ class UserRepository:
         print("Eliminando usuario con correo:", email)
         return self.db.execute_query(query, (email,))
     
+    def eliminar_usuario_por_id(self, email):
+        query = "DELETE FROM libreria.users WHERE id = %s"
+        print("Eliminando usuario con correo:", id)
+        return self.db.execute_query(query, (id,))
+    
     def obtener_lista_usuarios(self):
         query = "SELECT * FROM libreria.users"
         return self.db.fetch(query)
@@ -51,3 +56,8 @@ class UserRepository:
         query = "UPDATE libreria.products SET nombre = %s, descripcion = %s, precio = %s, categoria = %s WHERE id = %s"
         print("Actualizando producto con id:", id)
         return self.db.execute_query(query, (nombre, descripcion, precio, categoria, id))
+    
+    def actualizar_usuario(self, id, nombre, email, password):
+        query = "UPDATE libreria.users SET nombre = %s, email = %s, password = %s WHERE id = %s"
+        print("Actualizando usuario con id:", id)
+        return self.db.execute_query(query, (nombre, email, password, id))

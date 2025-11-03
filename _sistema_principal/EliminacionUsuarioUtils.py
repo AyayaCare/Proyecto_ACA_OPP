@@ -3,8 +3,6 @@
 class EliminacionUsuarioUtils:
    
     def confirmar(self, tipo_busqueda, metodo_eliminacion):
-       
-
         control = True
         while control:
                     if tipo_busqueda.lower() == "id":
@@ -50,6 +48,6 @@ class EliminacionUsuarioUtils:
                             print("Opción inválida")
                                 
                     elif confirmar == 2:
-                        print("En un momento, se le pedirá digitar nuevamente el ID del usuario")
+                        print("En un momento se le pedirá digitar nuevamente el ID del usuario")
                     else:
                         print("Opción no disponible")
