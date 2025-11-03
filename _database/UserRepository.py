@@ -24,10 +24,10 @@ class UserRepository:
         return self.db.fetch(query, (id,))
     
 
-    def eliminar_usuario(self, id):
-        query = "DELETE FROM libreria.users WHERE id = %s"
-        print("Eliminando usuario con id:", id)
-        return self.db.execute_query(query, (id,))
+    def eliminar_usuario_por_correo(self, email):
+        query = "DELETE FROM libreria.users WHERE email = %s"
+        print("Eliminando usuario con correo:", email)
+        return self.db.execute_query(query, (email,))
     
     def obtener_lista_usuarios(self):
         query = "SELECT * FROM libreria.users"
