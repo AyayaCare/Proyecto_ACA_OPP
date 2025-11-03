@@ -1,0 +1,41 @@
+import mysql.connector
+from mysql.connector import Error
+
+#Esta clase establece la conexión a la base de datos MySQL que fue creada previamente
+
+#Diccionario con datos de la base de datos para la conexión
+config = {"host" : "localhost", "user": "wolfykat", 
+          "password": "31009098wolfy", "database": "libreria"}
+
+class DataBase:
+    def __init__(self):
+        #Se realiza la conexión a la base de datos
+        try:
+            self.mydb = mysql.connector.connect(**config)
+            print(self.mydb)
+            self.cursor = self.mydb.cursor(dictionary=True)
+        except Error as e:
+            print(f"Error al conectar la base de datos: {e}")
+
+     #Método para ejecutar querys de la base de datos; el argumento params es None por defecto para que,
+     # de esta forma, no esa necesario especificarlo cada vez que no sean necesarios los argumentos       
+    def execute_query(self, query, params=None):
+        try:
+            self.cursor.execute(query, params)
+            self.mydb.commit() #Se confirman los cambios en la base de datos
+            return True #Se retorna True si la consulta se ejecuta correctamente
+        except Error as e:
+            print(f"Error al ejecutar la consulta {e}")
+            return False #Se retorna False si la consulta falla
+        
+    def fetch(self, query, params=None):
+        try:
+            self.cursor.execute(query, params)
+            result = self.cursor.fetchall() #Trae todos los resultados de la consulta
+            return result
+        except Error as e:
+            print(f"Error al obtener los datos: {e}")
+            return None
+        def close(self):
+            self.cursor.close()
+            self.mydb.close()
