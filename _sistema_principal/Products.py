@@ -1,5 +1,4 @@
-from _database import UserRepository
-from _database import BuclesUtils 
+from _database.UserRepository import UserRepository
 class Productos:
     def __init__(self):
         self.ue = UserRepository()
@@ -9,23 +8,24 @@ class Productos:
         while True:
             print(f"\n{mensaje}")
             opcion = input("1. Sí\n2. No\nOpción: ").strip()
-            
+                
             if opcion == "1":
                 return True
             elif opcion == "2":
                 return False
             else:
                 print("Opción inválida")
+        
 
     def agregar_producto(self):
         control = True
         while(control):
             print("-----AGREGAR PRODUCTO-----")
             print("Ingrese los datos del producto: ")
-            nombre = input("Nombre del producto: ")
-            descripcion = input("Descripcion del producto: ")
-            precio = input("Precio del producto")
-            categoria = input("Categoría del producto")
+            nombre = input("Nombre del producto: ").strip()
+            descripcion = input("Descripcion del producto: ").strip()
+            precio = input("Precio del producto").strip()
+            categoria = input("Categoría del producto").strip()
             if self.ue.agregar_producto(nombre, descripcion, precio, categoria):
                 print("¡Hecho!")
             else:
@@ -91,7 +91,14 @@ class Productos:
     def obtener_lista_productos(self):
         print("-----LISTA DE PRODUCTOS-----")
         lista = self.ue.obtener_lista_productos()
-        print(lista)
+        for i in lista:
+            print(f"Nombre: {i['nombre']}")
+            print(f"Categoría: {i['categoria']}")
+            print(f"Precio: {i['precio']}")
+            print(f"Descripción: {i['descripcion']}")
+            print(f"Fecha de Creación en sistema: {i['fecha_creacion']}")
+            print(f"Fecha de actualización: {i['fecha_actualizacion']}")
+            print("\n")
 
     def obtener_producto_por_id(self):
         control = True
@@ -102,6 +109,14 @@ class Productos:
                 print("El ID debe ser un número")
                 continue
             producto = self.ue.buscar_producto_por_id(id_producto)
-            print(producto)
+            for i in producto:
+                print(f"Nombre: {i['nombre']}")
+                print(f"Categoría: {i['categoria']}")
+                print(f"Precio: {i['precio']}")
+                print(f"Descripción: {i['descripcion']}")
+                print(f"Fecha de Creación en sistema: {i['fecha_creacion']}")
+                print(f"Fecha de actualización: {i['fecha_actualizacion']}")
+                print("\n")
+
 
 

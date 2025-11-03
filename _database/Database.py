@@ -12,8 +12,7 @@ class DataBase:
         #Se realiza la conexión a la base de datos
         try:
             self.mydb = mysql.connector.connect(**config)
-            print(self.mydb)
-            self.cursor = self.mydb.cursor(dictionary=True)
+            print("Conectado Correctamente a la Base de Datos")
         except Error as e:
             print(f"Error al conectar la base de datos: {e}")
 
@@ -21,8 +20,10 @@ class DataBase:
      # de esta forma, no esa necesario especificarlo cada vez que no sean necesarios los argumentos       
     def execute_query(self, query, params=None):
         try:
-            self.cursor.execute(query, params)
+            cursor = self.mydb.cursor(dictionary=True)
+            cursor.execute(query, params)
             self.mydb.commit() #Se confirman los cambios en la base de datos
+            cursor.close()
             return True #Se retorna True si la consulta se ejecuta correctamente
         except Error as e:
             print(f"Error al ejecutar la consulta {e}")
@@ -30,12 +31,14 @@ class DataBase:
         
     def fetch(self, query, params=None):
         try:
-            self.cursor.execute(query, params)
+            cursor = self.mydb.cursor(dictionary=True)
+            cursor.execute(query, params)
             result = self.cursor.fetchall() #Trae todos los resultados de la consulta
+            cursor.close()
             return result
         except Error as e:
             print(f"Error al obtener los datos: {e}")
             return None
-        def close(self):
-            self.cursor.close()
-            self.mydb.close()
+    
+    def close(self):
+        self.mydb.close()

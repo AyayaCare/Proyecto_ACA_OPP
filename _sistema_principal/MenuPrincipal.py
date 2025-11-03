@@ -1,0 +1,116 @@
+import hashlib
+from _database.Database import DataBase
+from _sistema_principal.SistemaLogin import SistemaLogin
+from _sistema_principal.Products import Productos
+from _sistema_principal.User import User
+
+class MenuPrincipal:
+    def __init__(self):
+        self.db = DataBase()
+        self.sistema_login = SistemaLogin()
+        self.control_producto = Productos()
+        self.control_usuario = User()
+    
+    def mostrar_menu_principal(self):
+        while True:
+            print("="*30)
+            print("=== BIENVENIDO AL SISTEMA DE GESTIÓN ===" \
+            "              === LIBRERÍA (CUN) ===")
+            print("1. Iniciar Sesión")
+            print("2. Salir ")
+            seleccion = input("Seleccione una opción: ")
+            if seleccion == "1":
+                if self.sistema_login.login():
+                    if self.sistema_login.es_admin():
+                        self.mostrar_menu_administrador()
+                    else:
+                        self.mostrar_menu_usuario()
+
+            elif seleccion == "2":
+                print("Hasta luego.")
+                break
+            else:
+                print("Opción inválida")
+        
+    def mostrar_menu_administrador(self):
+        usuario = self.sistema_login.obtener_usuario_actual()
+        while self.sistema_login.esta_verificado():
+            print("="*30)
+            print(f"Usuario: {usuario['nombre']}")
+            print("="*30)
+            print("----GESTION INVENTARIO")
+            print("1. Agregar Producto")
+            print("2. Modificar Producto")
+            print("3. Ver Lista de Productos")
+            print("4. Eliminar Producto")
+            print("5. Buscar Producto por ID")
+            print("="*30)
+            print("----GESTION DE USUARIOS----")
+            print("="*30)
+            print("6. Agregar Usuario")
+            print("7. Modificar Usuario")
+            print("8. Ver Lista de Usuarios")
+            print("9. Eliminar Usuario")
+            print("10. Buscar Usuario por ID")
+            print("11. Buscar Usuario por correo")
+            print("="*30)
+            print("----CUENTA----")
+            print("12. Cerrar Sesión")
+            print("="*30)
+            opcion = input("Seleccione una opción: ")
+
+            if opcion == "1":
+                self.control_producto.agregar_producto()
+            elif opcion == "2":
+                self.control_producto.modificar_producto()
+            elif opcion == "3":
+                self.control_producto.obtener_lista_productos()
+            elif opcion == "4":
+                self.control_producto.eliminar_producto()
+            elif opcion == "5":
+                self.control_producto.obtener_producto_por_id()
+            elif opcion == "6":
+                self.control_usuario.crear_usuario()
+            elif opcion == "7":
+                self.control_usuario.modificar_usuario()
+            elif opcion == "8":
+                self.control_usuario.obtener_lista_usuarios()
+            elif opcion == "9":
+                self.control_usuario.eliminar_usuario()
+            elif opcion == "10":
+                self.control_usuario.buscar_usuario_por_id()
+            elif opcion == "11":
+                self.control_usuario.buscar_usuario_por_correo()
+            elif opcion == "12":
+                self.sistema_login.logout()
+                break
+            else:
+                print("Opción inválida")
+
+            input("Presione ENTER para continuar")
+
+    def mostrar_menu_usuario(self):
+        usuario = self.sistema_login.obtener_usuario_actual()
+        while self.sistema_login.esta_verificado():
+            print("----GESTION INVENTARIO")
+            print("1. Ver Lista de Productos")
+            print("2. Buscar Producto por ID")
+            print("3. Cerrar Sesión")
+            opcion = input("Seleccione una opción: ")
+            if opcion == "1":
+                self.control_producto.obtener_lista_productos()
+                
+            elif opcion=="2":
+                self.control_producto.obtener_producto_por_id()
+            elif opcion == "4":
+                self.sistema_login.logout()
+                break
+            else:
+                print("opción inválida")
+
+            input("Presione Enter para continuar")
+
+
+
+
+
