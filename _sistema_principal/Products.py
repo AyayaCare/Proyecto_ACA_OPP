@@ -26,7 +26,7 @@ class Productos:
             descripcion = input("Descripcion del producto: ")
             precio = input("Precio del producto")
             categoria = input("Categoría del producto")
-            if self.repo.agregar_producto(nombre, descripcion, precio, categoria):
+            if self.ue.agregar_producto(nombre, descripcion, precio, categoria):
                 print("¡Hecho!")
             else:
                 print("Error al agregar el producto. Compruebe la validez de los datos")
@@ -44,7 +44,7 @@ class Productos:
                 continue
             print(f"El ID ingresado es {producto_seleccion}")
             if self._preguntar_continuar("¿Seguro que desea eliminar?"):
-                if self.repo.eliminar_producto(producto_seleccion):
+                if self.ue.eliminar_producto(producto_seleccion):
                     print("¡Hecho!")
                 else:
                     print("Error al eliminar")
@@ -55,4 +55,53 @@ class Productos:
                 continue
 
     def modificar_producto(self):
-        
+        control = True
+        while(control):
+            print("-----MODIFICAR PRODUCTO-----")
+            producto_seleccion = input("Ingrese el ID del producto que desea modificar: ")
+            if not producto_seleccion.isdigit():
+                print("El ID debe ser un número")
+                continue
+            print(f"El ID ingresado es {producto_seleccion}")
+            if self._preguntar_continuar("¿Seguro que desea modificar?"):
+                print("Ingrese los nuevos datos: ")
+                nombre = input("Nombre: ")
+
+                descripcion = input("Descripcion: ")
+                
+                precio = input()
+                if not precio.isdigit():
+                    print("El precio debe ser un valor numérico")
+                    continue
+                else:
+                    float(precio)
+
+                categoria = input("Categoría: ")
+
+                if self.ue.actualizar_producto(producto_seleccion, nombre, descripcion, precio, categoria):
+                    print("¡Hecho!")
+                else:
+                    print("Error al modificar")
+                   
+                control = self._preguntar_continuar("¿Desea modificar otro producto?")
+            else:
+                print("Operación cancelada")
+                continue
+
+    def obtener_lista_productos(self):
+        print("-----LISTA DE PRODUCTOS-----")
+        lista = self.ue.obtener_lista_productos()
+        print(lista)
+
+    def obtener_producto_por_id(self):
+        control = True
+        while control:
+            print("-----FILTRAR PRODUCTO-----")
+            id_producto = input("Ingrese el ID del producto: ")
+            if not id_producto.isdigit():
+                print("El ID debe ser un número")
+                continue
+            producto = self.ue.buscar_producto_por_id(id_producto)
+            print(producto)
+
+

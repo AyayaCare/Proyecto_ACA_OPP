@@ -35,11 +35,11 @@ class UserRepository:
         return self.db.execute_query(query, (id,))
     
     def obtener_lista_usuarios(self):
-        query = "SELECT * FROM libreria.users"
+        query = "SELECT * FROM libreria.users ORDER BY ASC"
         return self.db.fetch(query)
     
     def obtener_lista_productos(self):
-        query = "SELECT * FROM libreria.products"
+        query = "SELECT * FROM libreria.products ORDER BY nombre ASC"
         return self.db.fetch(query)
     
     def agregar_producto(self, nombre, descripcion, precio, categoria):

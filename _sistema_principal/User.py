@@ -1,13 +1,18 @@
 from _database import UserRepository
 from Validaciones import Validaciones
 from _sistema_principal.EliminacionUsuarioUtils import EliminacionUsuarioUtils
+from _sistema_principal.Products import Productos
 
 #Esta clase se encarga de crear al usuario mediante la interacción del usuario y la aplicación
 #de la clase UserRepository
 class User:
-    def crear_usuario(self):
-        ue = UserRepository() #Instancia de la clase UserRepository
+    def __init__(self):
+        ue = UserRepository()
+        pr = Productos()
         validacion = Validaciones()
+
+    def crear_usuario(self):
+
         print("A continuación, digite los datos del usuario que desea registrar\n")
         nombre = input("Nombre del usuario: \n")
         email = input("Correo electrónico del usuario: \n").strip() #strip() elimina espacios
@@ -16,11 +21,11 @@ class User:
         
         errores = [] #Esta lista guarda strings que indican errores
 
-        validacion.validacion_nombre(errores, nombre)
+        self.validacion.validacion_nombre(errores, nombre)
 
-        validacion.validacion_email(errores, email)
+        self.validacion.validacion_email(errores, email)
  
-        validacion.validacion_contraseña(errores, contraseña)
+        self.validacion.validacion_contraseña(errores, contraseña)
 
         if errores: 
             print("Errores encontrados: \n")
@@ -28,7 +33,7 @@ class User:
                 print(error)
             return False
         
-        ue.crear_usuario(nombre, email, contraseña)
+        self.ue.crear_usuario(nombre, email, contraseña)
 
     def eliminar_usuario(self): #Este método se encarga de la eliminación de usuarios
         utils = EliminacionUsuarioUtils()
@@ -45,15 +50,78 @@ class User:
                 utils.confirmar("correo", ue.eliminar_usuario_por_correo)
             
     def modificar_usuario(self):
-        ue = UserRepository()
         control = True
         while(control):
-            usuario_modificar = input("Escriba el ID del usuario que desea actualizar")
-            if not usuario_modificar.isdigit():
-                print("El ID debe ser un numero")
+            print("-----MODIFICAR USUARIO-----")
+            usuario_seleccion = input("Ingrese el ID del usuario que desea modificar: ")
+            if not usuario_seleccion.isdigit():
+                print("El ID debe ser un número")
                 continue
-            int(usuario_modificar)
-            ue.actualizar_usuario()
+            print(f"El ID ingresado es {usuario_seleccion}")
+            if self.pr._preguntar_continuar("¿Seguro que desea modificar?"):
+                print("Ingrese los nuevos datos: ")
+                nombre = input("Nombre: ")
+
+                email = input("Email: ")
+                
+                contraseña = input("Contraseña: ")
+
+                errores = [] #Esta lista guarda strings que indican errores
+
+                self.validacion.validacion_nombre(errores, nombre)
+
+                self.validacion.validacion_email(errores, email)
+ 
+                self.validacion.validacion_contraseña(errores, contraseña)
+
+                if errores: 
+                    print("Errores encontrados: \n")
+                    for error in errores:
+                        print(error)
+                    
+                    control = False
+                    return False
+
+                if self.ue.actualizar_usuario(usuario_seleccion, nombre, email, contraseña):
+                    print("¡Hecho!")
+                else:
+                    print("Error al modificar")
+                   
+                control = self._preguntar_continuar("¿Desea modificar otro usuario?")
+            else:
+                print("Operación cancelada")
+                continue
+    
+    def obtener_usuario_por_id(self):
+        control = True
+        while control:
+            print("-----FILTRAR USUARIO-----")
+            id_usuario = input("Ingrese el ID del usuario: ")
+            if not id_usuario.isdigit():
+                print("El ID debe ser un número")
+                continue
+            usuario = self.ue.buscar_usuario_por_id(id_usuario)
+            print(usuario)
+            control = False
+
+    
+    def obtener_usuario_por_correo(self):
+        control = True
+        while control:
+            print("-----FILTRAR USUARIO-----")
+            correo_usuario = input("Ingrese el correo del usuario: ")
+            usuario = self.ue.buscar_usuario_por_correo(correo_usuario)
+            print(usuario)
+            control = False
+    
+
+    def obtener_lista_usuarios(self):
+        print("-----LISTA DE USUARIOS-----")
+        lista = self.ue.obtener_lista_usuarios()
+        print(lista)
+
+
+
 
 
         
