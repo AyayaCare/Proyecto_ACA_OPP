@@ -104,6 +104,7 @@ class Productos:
             print(f"Categoría: {i['categoria']}")
             print(f"Precio: {i['precio']}")
             print(f"Descripción: {i['descripcion']}")
+            print(f"Modificado por: {i['modificado_por']}")
             print(f"Fecha de Creación en sistema: {i['fecha_creacion']}")
             print(f"Fecha de actualización: {i['fecha_actualizacion']}")
             print("\n")
