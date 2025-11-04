@@ -6,9 +6,9 @@ from .Products import Productos
 #Esta clase se encarga de crear al usuario mediante la interacción del usuario y la aplicación
 #de la clase UserRepository
 class User:
-    def __init__(self):
+    def __init__(self, sistema_login):
         self.ue = UserRepository()
-        self.pr = Productos()
+        self.pr = Productos(sistema_login)
         self.validacion = Validaciones()
 
     def crear_usuario(self):
@@ -67,7 +67,9 @@ class User:
     def modificar_usuario(self):
         control = True
         while(control):
+            print("\n")
             print("-----MODIFICAR USUARIO-----")
+            usuario_actual = self.pr.sistema_login.obtener_usuario_actual()
             usuario_seleccion = input("Ingrese el ID del usuario que desea modificar: ")
             if not usuario_seleccion.isdigit():
                 print("El ID debe ser un número")
@@ -111,7 +113,7 @@ class User:
                 else:
                     print("Error al modificar")
                    
-                control = self._preguntar_continuar("¿Desea modificar otro usuario?")
+                control = self.pr._preguntar_continuar("¿Desea modificar otro usuario?")
             else:
                 print("Operación cancelada")
                 continue
@@ -119,6 +121,7 @@ class User:
     def obtener_usuario_por_id(self):
         control = True
         while control:
+            print("\n")
             print("-----FILTRAR USUARIO-----")
             id_usuario = input("Ingrese el ID del usuario: ")
             if not id_usuario.isdigit():
@@ -126,6 +129,7 @@ class User:
                 continue
             usuario = self.ue.buscar_usuario_por_id(id_usuario)
             for i in usuario:
+                print(f"ID: {i['id']}")
                 print(f"Nombre: {i['nombre']}")
                 print(f"Correo: {i['email']}")
                 print(f"Rol: {i['rol']}")
@@ -142,7 +146,7 @@ class User:
         while control:
             print("-----FILTRAR USUARIO-----")
             correo_usuario = input("Ingrese el correo del usuario: ")
-            usuario = self.ue.buscar_usuario_por_correo(correo_usuario)
+            usuario = self.ue.buscar_usuario_por_email(correo_usuario)
             for i in usuario:
                 print(f"Nombre: {i['nombre']}")
                 print(f"Correo: {i['email']}")
@@ -151,12 +155,14 @@ class User:
                 print(f"Fecha Actualización: {i['fecha_actualizacion']}")
                 print(f"Modificado por: {i['modificado_por']}")
                 print("\n")
+                control = self.pr._preguntar_continuar("¿Desea buscar otro usuario?")
     
 
     def obtener_lista_usuarios(self):
         print("-----LISTA DE USUARIOS-----")
         lista = self.ue.obtener_lista_usuarios()
         for i in lista:
+                print(f"ID: {i['id']}")
                 print(f"Nombre: {i['nombre']}")
                 print(f"Correo: {i['email']}")
                 print(f"Rol: {i['rol']}")

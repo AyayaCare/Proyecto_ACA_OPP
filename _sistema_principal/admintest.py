@@ -16,6 +16,6 @@ def crear_admin_test(self):
         cursor = self.conexion.cursor()
         cursor.execute(query, valores)
         self.conexion.commit()
-        print("✅ Usuario admin insertado para pruebas")
+        print("Usuario admin insertado para pruebas")
     except Exception as e:
-        print("❌ Error creando admin:", e)
+        print("Error creando admin:", e)

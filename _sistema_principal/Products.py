@@ -1,7 +1,9 @@
 from _database.UserRepository import UserRepository
+
 class Productos:
-    def __init__(self):
+    def __init__(self, sistema_login):
         self.ue = UserRepository()
+        self.sistema_login = sistema_login
 
     def _preguntar_continuar(self, mensaje):
         """Método privado para preguntar si continuar"""
@@ -20,13 +22,15 @@ class Productos:
     def agregar_producto(self):
         control = True
         while(control):
+            print("\n")
             print("-----AGREGAR PRODUCTO-----")
             print("Ingrese los datos del producto: ")
             nombre = input("Nombre del producto: ").strip()
             descripcion = input("Descripcion del producto: ").strip()
             precio = input("Precio del producto").strip()
             categoria = input("Categoría del producto").strip()
-            if self.ue.agregar_producto(nombre, descripcion, precio, categoria):
+            usuario_actual = self.sistema_login.obtener_usuario_actual()
+            if self.ue.agregar_producto(nombre, descripcion, precio, categoria, usuario_actual['id']):
                 print("¡Hecho!")
             else:
                 print("Error al agregar el producto. Compruebe la validez de los datos")
@@ -37,6 +41,7 @@ class Productos:
     def eliminar_producto(self):
         control = True
         while(control):
+            print("\n")
             print("-----ELIMINAR PRODUCTO-----")
             producto_seleccion = input("Ingrese el ID del producto que desea eliminar: ")
             if not producto_seleccion.isdigit():
@@ -57,7 +62,9 @@ class Productos:
     def modificar_producto(self):
         control = True
         while(control):
+            print("\n")
             print("-----MODIFICAR PRODUCTO-----")
+            usuario_actual = self.sistema_login.obtener_usuario_actual()
             producto_seleccion = input("Ingrese el ID del producto que desea modificar: ")
             if not producto_seleccion.isdigit():
                 print("El ID debe ser un número")
@@ -69,7 +76,7 @@ class Productos:
 
                 descripcion = input("Descripcion: ")
                 
-                precio = input()
+                precio = input("Ingrese el precio del producto: ")
                 if not precio.isdigit():
                     print("El precio debe ser un valor numérico")
                     continue
@@ -78,7 +85,7 @@ class Productos:
 
                 categoria = input("Categoría: ")
 
-                if self.ue.actualizar_producto(producto_seleccion, nombre, descripcion, precio, categoria):
+                if self.ue.actualizar_producto(producto_seleccion, nombre, descripcion, precio, categoria, usuario_actual['id']):
                     print("¡Hecho!")
                 else:
                     print("Error al modificar")
@@ -89,6 +96,7 @@ class Productos:
                 continue
 
     def obtener_lista_productos(self):
+        print("\n")
         print("-----LISTA DE PRODUCTOS-----")
         lista = self.ue.obtener_lista_productos()
         for i in lista:
@@ -103,12 +111,14 @@ class Productos:
     def obtener_producto_por_id(self):
         control = True
         while control:
+            print("\n")
             print("-----FILTRAR PRODUCTO-----")
             id_producto = input("Ingrese el ID del producto: ")
             if not id_producto.isdigit():
                 print("El ID debe ser un número")
                 continue
             producto = self.ue.buscar_producto_por_id(id_producto)
+            print("\n")
             for i in producto:
                 print(f"Nombre: {i['nombre']}")
                 print(f"Categoría: {i['categoria']}")
@@ -117,6 +127,7 @@ class Productos:
                 print(f"Fecha de Creación en sistema: {i['fecha_creacion']}")
                 print(f"Fecha de actualización: {i['fecha_actualizacion']}")
                 print("\n")
+                control = self._preguntar_continuar("¿Filtrar otro producto?")
 
 
 

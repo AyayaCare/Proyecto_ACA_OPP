@@ -20,6 +20,7 @@ class SistemaLogin:
     def login(self):
         control = True
         while control:
+            print("\n")
             print("-----INICIAR SESIÓN-----")
             email = input("EMAIL: ")
             contraseña = input("CONTRASEÑA: ")
@@ -30,6 +31,7 @@ class SistemaLogin:
             usuario = self.ue.verificar_datos_usuario(email, contraseña)
             if usuario:
                 self.usuario_actual = usuario
+                print("\n")
                 print(f"Bienvenido, {usuario['nombre']}")
                 return True
 
@@ -39,15 +41,13 @@ class SistemaLogin:
 
     def logout(self):
         if self.usuario_actual:
-            print(f"Sesión cerrada. Hasta luego, {self.usuario_actual}")
+            print(f"Sesión cerrada. Hasta luego, {self.usuario_actual['nombre']}")
             self.usuario_actual = None
             return True
         return False
     
     def es_admin(self):
-        if self.usuario_actual and self.usuario_actual.get('rol'):
-            return True
-        return False
+        return self.usuario_actual and self.usuario_actual['rol'] == 'admin'
     
     def obtener_usuario_actual(self):
         return self.usuario_actual

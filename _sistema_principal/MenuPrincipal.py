@@ -8,14 +8,16 @@ class MenuPrincipal:
     def __init__(self):
         self.db = DataBase()
         self.sistema_login = SistemaLogin()
-        self.control_producto = Productos()
-        self.control_usuario = User()
+        self.control_producto = Productos(self.sistema_login)
+        self.control_usuario = User(self.sistema_login)
     
     def mostrar_menu_principal(self):
         while True:
-            print("="*30)
-            print("=== BIENVENIDO AL SISTEMA DE GESTIÓN ===" \
-            "              === LIBRERÍA (CUN) ===")
+            print("="*45)
+            print("=== BIENVENIDO AL SISTEMA DE GESTIÓN ===")
+            print("        === LIBRERÍA (CUN) ===")
+            print("="*45)
+            print("\n")
             print("1. Iniciar Sesión")
             print("2. Salir ")
             seleccion = input("Seleccione una opción: ")
@@ -35,15 +37,16 @@ class MenuPrincipal:
     def mostrar_menu_administrador(self):
         usuario = self.sistema_login.obtener_usuario_actual()
         while self.sistema_login.esta_verificado():
+            print("\n")
             print("="*30)
-            print(f"Usuario: {usuario['nombre']}")
+            print("----GESTION INVENTARIO----")
             print("="*30)
-            print("----GESTION INVENTARIO")
             print("1. Agregar Producto")
             print("2. Modificar Producto")
             print("3. Ver Lista de Productos")
             print("4. Eliminar Producto")
             print("5. Buscar Producto por ID")
+            print("\n")
             print("="*30)
             print("----GESTION DE USUARIOS----")
             print("="*30)
@@ -53,6 +56,7 @@ class MenuPrincipal:
             print("9. Eliminar Usuario")
             print("10. Buscar Usuario por ID")
             print("11. Buscar Usuario por correo")
+            print("\n")
             print("="*30)
             print("----CUENTA----")
             print("12. Cerrar Sesión")
@@ -78,9 +82,9 @@ class MenuPrincipal:
             elif opcion == "9":
                 self.control_usuario.eliminar_usuario()
             elif opcion == "10":
-                self.control_usuario.buscar_usuario_por_id()
+                self.control_usuario.obtener_usuario_por_id()
             elif opcion == "11":
-                self.control_usuario.buscar_usuario_por_correo()
+                self.control_usuario.obtener_usuario_por_correo()
             elif opcion == "12":
                 self.sistema_login.logout()
                 break
@@ -92,7 +96,8 @@ class MenuPrincipal:
     def mostrar_menu_usuario(self):
         usuario = self.sistema_login.obtener_usuario_actual()
         while self.sistema_login.esta_verificado():
-            print("----GESTION INVENTARIO")
+            print("\n")
+            print("----GESTION INVENTARIO----")
             print("1. Ver Lista de Productos")
             print("2. Buscar Producto por ID")
             print("3. Cerrar Sesión")
@@ -102,7 +107,8 @@ class MenuPrincipal:
                 
             elif opcion=="2":
                 self.control_producto.obtener_producto_por_id()
-            elif opcion == "4":
+
+            elif opcion == "3":
                 self.sistema_login.logout()
                 break
             else:

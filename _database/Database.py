@@ -8,8 +8,15 @@ config = {"host" : "localhost", "user": "wolfykat",
           "password": "31009098wolfy", "database": "libreria"}
 
 class DataBase:
-    def __init__(self):
-        #Se realiza la conexión a la base de datos
+    _instance = None
+
+    def __new__(cls):
+        if cls._instance is None:
+              cls._instance = super(DataBase, cls).__new__(cls)
+              cls._instance._connect()
+        return cls._instance
+        
+    def _connect(self):    
         try:
             self.mydb = mysql.connector.connect(**config)
             print("Conectado Correctamente a la Base de Datos")
@@ -33,7 +40,7 @@ class DataBase:
         try:
             cursor = self.mydb.cursor(dictionary=True)
             cursor.execute(query, params)
-            result = self.cursor.fetchall() #Trae todos los resultados de la consulta
+            result = cursor.fetchall() #Trae todos los resultados de la consulta
             cursor.close()
             return result
         except Error as e:
@@ -41,4 +48,5 @@ class DataBase:
             return None
     
     def close(self):
-        self.mydb.close()
+        if self.mydb:
+            self.mydb.close()
