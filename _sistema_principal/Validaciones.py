@@ -1,9 +1,9 @@
-#Esta clase se encarga de manejar execepciones personalizadas
+#Esta clase se encarga de manejar validaciones personalizadas
 
 class Validaciones:
     def validacion_nombre(self, errores, nombre):
-        
-        if not nombre: #Condición: Si no se digita el nombre
+        #Condición: Si no se digita el nombre
+        if not nombre: 
             errores.append("El nombre es obligatorio") 
         elif len(nombre) < 2:
             errores.append("El nombre debe contener más de dos (2) caracteres")
@@ -15,8 +15,8 @@ class Validaciones:
     
     
     def validacion_email(self, errores, email):
-    
-        if not email: #Condición: Si no se digita email
+        #Condición: Si no se digita email
+        if not email: 
             errores.append("El email es obligatorio")
         elif '@' not in email or '.' not in email: #Requiere @ y .
             errores.append("El email debe contener '@' y '.'")
@@ -28,7 +28,8 @@ class Validaciones:
     
         
     def validacion_contraseña(self, errores, contraseña):
-        if not contraseña: #Requiere que contraseña contenga valores
+        #Requiere que contraseña contenga valores
+        if not contraseña: 
             errores.append("La contraseña es obligatoria")
         elif len(contraseña) < 5: #Debe ser mayor a 5
             errores.append("La contraseña digitada es muy corta")

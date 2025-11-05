@@ -1,3 +1,6 @@
+#Esta clase maneja los menús del sistema. Además, los métodos de requisitos funcionales de 
+#la clase User y Products, se aplican aquí, así como la de la clase SistemaLogin
+
 import hashlib
 from _database.Database import DataBase
 from _sistema_principal.SistemaLogin import SistemaLogin
@@ -5,12 +8,14 @@ from _sistema_principal.Products import Productos
 from _sistema_principal.User import User
 
 class MenuPrincipal:
+    #Este constructor inicializa las instancias de clases
     def __init__(self):
         self.db = DataBase()
         self.sistema_login = SistemaLogin()
         self.control_producto = Productos(self.sistema_login)
         self.control_usuario = User(self.sistema_login)
     
+    #Este método se encarga de mostrar un menú inicial
     def mostrar_menu_principal(self):
         while True:
             print("="*45)
@@ -33,9 +38,13 @@ class MenuPrincipal:
                 break
             else:
                 print("Opción inválida")
-        
+
+    #Este método se encarga de mostrar un menú para administradores    
     def mostrar_menu_administrador(self):
+        #Esta variable guarda la información del usuario actual
         usuario = self.sistema_login.obtener_usuario_actual()
+
+        #Este bucle while funciona mientras la sesión del usuario se encuentre verificada
         while self.sistema_login.esta_verificado():
             print("\n")
             print("="*30)
@@ -63,6 +72,7 @@ class MenuPrincipal:
             print("="*30)
             opcion = input("Seleccione una opción: ")
 
+            #Se implementa una serie de condicionales que utilizan los métodos de clases User y Products
             if opcion == "1":
                 self.control_producto.agregar_producto()
             elif opcion == "2":
@@ -93,6 +103,7 @@ class MenuPrincipal:
 
             input("Presione ENTER para continuar")
 
+    #Este método se encarga de mostrar un menú específico para usuarios comunes
     def mostrar_menu_usuario(self):
         usuario = self.sistema_login.obtener_usuario_actual()
         while self.sistema_login.esta_verificado():

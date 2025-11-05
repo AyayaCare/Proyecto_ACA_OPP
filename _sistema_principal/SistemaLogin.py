@@ -1,59 +1,58 @@
+#Esta clase se encarga de manejar la interfaz de inicio de sesión
+
 from _database.UserRepository import UserRepository
 import datetime
+#Esta clase presenta la interfaz de inicio de sesión, haciendo uso de un objeto UserRepository()
 class SistemaLogin:
     def __init__(self):
         self.ue = UserRepository()
-        self.usuario_actual = None
-        self.intentos_fallidos = {}
-        self.max_intentos = 3
-
-    def verificar_bloqueo(self, email):
-        if email in self.intentos_fallidos:
-            intentos, tiempo_bloqueo = self.intentos_fallidos[email]
-            if intentos > self.max_intentos:
-                tiempo_transcurrido = (datetime.now() - tiempo_bloqueo).total_seconds()
-                if tiempo_transcurrido <300:
-                    tiempo_restante = int(300 - tiempo_transcurrido)
-                else:
-                    del self.intentos_fallidos[email]
-
+        self.__usuario_actual = None
+        self.__email = ""
+        self.__contraseña = ""
+        self.__usuario = None
+        
+    #Este método se encarga recibir los datos y ejecutar métodos del objeto UserRepository
     def login(self):
         control = True
         while control:
             print("\n")
             print("-----INICIAR SESIÓN-----")
-            email = input("EMAIL: ")
-            contraseña = input("CONTRASEÑA: ")
+            __email = input("EMAIL: ")
+            __contraseña = input("CONTRASEÑA: ")
 
-            if not email or not contraseña:
+            if not __email or not __contraseña:
                 print("Email y Contraseña son obligatorios")
                 continue
-            usuario = self.ue.verificar_datos_usuario(email, contraseña)
-            if usuario:
-                self.usuario_actual = usuario
+            __usuario = self.ue.verificar_datos_usuario(__email, __contraseña)
+            if __usuario:
+                self.__usuario_actual = __usuario
                 print("\n")
-                print(f"Bienvenido, {usuario['nombre']}")
+                print(f"Bienvenido, {__usuario['nombre']}")
                 return True
 
             else:
                 print("Usuario o contraseña incorrectos")
                 continue
 
+    #Este método cierra la sesión del usuario, cambiando el estado de la variable a contener 'None'            
     def logout(self):
-        if self.usuario_actual:
+        if self.__usuario_actual:
             print(f"Sesión cerrada. Hasta luego, {self.usuario_actual['nombre']}")
-            self.usuario_actual = None
+            self.__usuario_actual = None
             return True
         return False
     
+    #Este método define si un usuario pertenece al rol de 'admin' 
     def es_admin(self):
-        return self.usuario_actual and self.usuario_actual['rol'] == 'admin'
+        return self.__usuario_actual and self.__usuario_actual['rol'] == 'admin'
     
+    #Este método retorna los datos del usuario 
     def obtener_usuario_actual(self):
-        return self.usuario_actual
+        return self.__usuario_actual
     
+    #Este método retorna True o False si existe un usuario actual, por ende, verifica su estado activo
     def esta_verificado(self):
-        return self.usuario_actual is not None
+        return self.__usuario_actual is not None
 
     
     
