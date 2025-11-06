@@ -14,7 +14,7 @@ class User:
         self.__nombre = ""
         self.__email = ""
         self.__contraseña = ""
-        self.__id_usuario = None
+        self.__id_usuario = ""
         self.__correo_usuario = ""
 
     #Este método recibe los datos para la creación de un usuario, haciendo uso de la clase 

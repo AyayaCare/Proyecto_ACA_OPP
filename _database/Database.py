@@ -1,11 +1,12 @@
 import mysql.connector
 from mysql.connector import Error
+import os
 
 #Esta clase establece la conexión a la base de datos MySQL que fue creada previamente
 
 #Diccionario con datos de la base de datos para la conexión
-config = {"host" : "localhost", "user": "wolfykat", 
-          "password": "31009098wolfy", "database": "libreria"}
+config = {"host" : os.getenv('DB_HOST'), "user": os.getenv('DB_USER'), 
+          "password": os.getenv('DB_PASSWORD'), "database": os.getenv('DB_NAME')}
 
 class DataBase:
     _instance = None

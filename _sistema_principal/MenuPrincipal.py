@@ -10,7 +10,6 @@ from _sistema_principal.User import User
 class MenuPrincipal:
     #Este constructor inicializa las instancias de clases
     def __init__(self):
-        self.db = DataBase()
         self.sistema_login = SistemaLogin()
         self.control_producto = Productos(self.sistema_login)
         self.control_usuario = User(self.sistema_login)
