@@ -1,11 +1,15 @@
 import mysql.connector
 from mysql.connector import Error
 import os
+from dotenv import load_dotenv
+
+#Carga el archivo .env para la obtención de datos de usuario y base de datos MySQL
+load_dotenv() 
 
 #Esta clase establece la conexión a la base de datos MySQL que fue creada previamente
 
 #Diccionario con datos de la base de datos para la conexión
-config = {"host" : os.getenv('DB_HOST'), "user": os.getenv('DB_USER'), 
+config = {"host": os.getenv('DB_HOST'), "user": os.getenv('DB_USER'), 
           "password": os.getenv('DB_PASSWORD'), "database": os.getenv('DB_NAME')}
 
 class DataBase:
@@ -20,7 +24,7 @@ class DataBase:
     def _connect(self):    
         try:
             self.mydb = mysql.connector.connect(**config)
-            print("Conectado Correctamente a la Base de Datos")
+            #print("Conectado Correctamente a la Base de Datos")
         except Error as e:
             print(f"Error al conectar la base de datos: {e}")
 

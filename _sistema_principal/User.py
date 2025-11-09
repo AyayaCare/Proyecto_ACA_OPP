@@ -139,6 +139,7 @@ class User:
                 print("El ID debe ser un número")
                 continue
             __usuario = self.ue.buscar_usuario_por_id(__id_usuario)
+            print("\n")
             for i in __usuario:
                 print(f"ID: {i['id']}")
                 print(f"Nombre: {i['nombre']}")
@@ -158,6 +159,7 @@ class User:
             print("-----FILTRAR USUARIO-----")
             __correo_usuario = input("Ingrese el correo del usuario: ")
             __usuario = self.ue.buscar_usuario_por_email(__correo_usuario)
+            print("\n")
             for i in __usuario:
                 print(f"Nombre: {i['nombre']}")
                 print(f"Correo: {i['email']}")
@@ -172,6 +174,7 @@ class User:
     def obtener_lista_usuarios(self):
         print("-----LISTA DE USUARIOS-----")
         lista = self.ue.obtener_lista_usuarios()
+        print("\n")
         for i in lista:
                 print(f"ID: {i['id']}")
                 print(f"Nombre: {i['nombre']}")

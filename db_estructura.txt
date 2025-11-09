@@ -6,7 +6,7 @@ id	int	NO	PRI		auto_increment
 nombre	varchar(500)	NO			
 descripcion	text	YES			
 precio	decimal(10,2)	NO		0.00	
-categoria	varchar(200)	NO	UNI		
+categoria	varchar(200)	NO			
 fecha_creacion	datetime	YES		CURRENT_TIMESTAMP	DEFAULT_GENERATED
 modificado_por	int	YES	MUL		
 fecha_actualizacion	datetime	YES		CURRENT_TIMESTAMP	DEFAULT_GENERATED on update CURRENT_TIMESTAMP

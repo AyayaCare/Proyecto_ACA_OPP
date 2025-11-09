@@ -83,10 +83,10 @@ class UserRepository:
         return self.db.fetch(query)
     
     #Este método agrega un producto mediante una query y a partir de sus datos
-    def agregar_producto(self, nombre, descripcion, precio, categoria):
-        query = "INSERT INTO libreria.producto (nombre, descripcion, precio, categoria) VALUES (%s, %s, %s, %s )"
+    def agregar_producto(self, nombre, descripcion, precio, categoria, modificado_por):
+        query = "INSERT INTO libreria.producto (nombre, descripcion, precio, categoria, modificado_por) VALUES (%s, %s, %s, %s, %s)"
         print ("Agregando producto:" , nombre, descripcion, precio, categoria)
-        return self.db.execute_query(query, (nombre, descripcion, precio, categoria))
+        return self.db.execute_query(query, (nombre, descripcion, precio, categoria, modificado_por))
 
     #Este método recibe un id de un producto que será eliminado
     def eliminar_producto(self, producto_id):

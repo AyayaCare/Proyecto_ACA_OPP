@@ -40,8 +40,8 @@ class Productos:
             print("Ingrese los datos del producto: ")
             __nombre = input("Nombre del producto: ").strip()
             __descripcion = input("Descripcion del producto: ").strip()
-            __precio = input("Precio del producto").strip()
-            __categoria = input("Categoría del producto").strip()
+            __precio = input("Precio del producto: ").strip()
+            __categoria = input("Categoría del producto: ").strip()
             __usuario_actual = self.sistema_login.obtener_usuario_actual()
             if self.ue.agregar_producto(__nombre, __descripcion, __precio, __categoria, __usuario_actual['id']):
                 print("¡Hecho!")
@@ -115,6 +115,7 @@ class Productos:
         print("-----LISTA DE PRODUCTOS-----")
         lista = self.ue.obtener_lista_productos()
         for i in lista:
+            print(f"ID: {i['id']}")
             print(f"Nombre: {i['nombre']}")
             print(f"Categoría: {i['categoria']}")
             print(f"Precio: {i['precio']}")

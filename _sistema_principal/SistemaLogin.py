@@ -37,7 +37,8 @@ class SistemaLogin:
     #Este método cierra la sesión del usuario, cambiando el estado de la variable a contener 'None'            
     def logout(self):
         if self.__usuario_actual:
-            print(f"Sesión cerrada. Hasta luego, {self.usuario_actual['nombre']}")
+            print(f"Sesión cerrada. Hasta luego, {self.__usuario_actual['nombre']}")
+            print("\n")
             self.__usuario_actual = None
             return True
         return False
